@@ -61,10 +61,7 @@ Open the CMP6202-coursework folder in VS Code, then open notebooks/hit_model.ipy
 Click Select Kernel (top right) and choose the .venv environment.
 Choose Restart and then Run All.
 
-The notebook reads ../data/raw/vgsales.csv, so it must run from inside the notebooks folder, which VS Code does by default. The tuning step (Step 7) takes by far the longest.
-
 What the notebook does
-Step	What it does	Main output
 1. Imports and settings	Loads the libraries and sets the random seed (42), the four input features and the grouped 5-fold splitter	–
 2. Load and clean	Removes 2 duplicate listings, drops releases from 2016 onwards (their sales were still being counted), clears an impossible DS release date, fills missing publishers and defines the target, Hit = 1 if global sales ≥ 1 million	16,248 rows, 12.7% hits
 3. Train/test split	Takes the first fold of a stratified split grouped by title, so no game appears in both sets	12,998 train / 3,250 test titles, 0 shared
@@ -77,6 +74,7 @@ EDA numbers	Prints the training-set numbers behind Figures 1–5 of the report	T
 9. Test evaluation	Scores each tuned model once on the test set and draws the precision–recall and ROC curves	Results table, confusion matrix, figures/fig7_pr_roc_curves.png
 10. Extra checks	Bootstrap 95% confidence intervals, permutation importance, and a check that trains on games up to 2011 and tests on 2012–2015	Confidence intervals, importance, later-years PR-AUC
 Reproducibility
+The notebook reads ../data/raw/vgsales.csv, so it must run from inside the notebooks folder, which VS Code does by default. The tuning step (Step 7) takes by far the longest.
 Every split, search and model uses random_state = 42, so repeated runs give the same results.
 Different computers can differ in the last decimal place because of floating-point arithmetic. For example, the tuned HistGradientBoosting CV PR-AUC is 0.458 on one machine and 0.459 on another.
 The raw CSV is included, so the notebook runs without a Kaggle account.
