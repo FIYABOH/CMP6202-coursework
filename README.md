@@ -75,9 +75,11 @@ EDA numbers	Prints the training-set numbers behind Figures 1–5 of the report	T
 10. Extra checks	Bootstrap 95% confidence intervals, permutation importance, and a check that trains on games up to 2011 and tests on 2012–2015	Confidence intervals, importance, later-years PR-AUC
 Reproducibility
 The notebook reads ../data/raw/vgsales.csv, so it must run from inside the notebooks folder, which VS Code does by default. The tuning step (Step 7) takes by far the longest.
+
 Every split, search and model uses random_state = 42, so repeated runs give the same results.
-Different computers can differ in the last decimal place because of floating-point arithmetic. For example, the tuned HistGradientBoosting CV PR-AUC is 0.458 on one machine and 0.459 on another.
+
 The raw CSV is included, so the notebook runs without a Kaggle account.
+
 How data leakage was avoided
 Rank and all the sales columns are left out of the features, because they contain or sort by the target.
 The split is grouped by title, so a game's versions on different platforms stay on the same side.
