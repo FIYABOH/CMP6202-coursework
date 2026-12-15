@@ -81,6 +81,7 @@ Every split, search and model uses random_state = 42, so repeated runs give the 
 The raw CSV is included, so the notebook runs without a Kaggle account.
 
 How data leakage was avoided
+
 Rank and all the sales columns are left out of the features, because they contain or sort by the target.
 The split is grouped by title, so a game's versions on different platforms stay on the same side.
 Imputation values, encoders, tuning, thresholds and EDA all use the training set only. The test set is used once, at the end.
