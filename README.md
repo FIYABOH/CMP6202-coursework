@@ -62,7 +62,7 @@ Click Select Kernel (top right) and choose the .venv environment.
 Choose Restart and then Run All.
 
 What the notebook does
-1. Imports and settings	Loads the libraries and sets the random seed (42), the four input features and the grouped 5-fold splitter	–
+1. Imports and settings	Loads the libraries and sets the random seed (42), the four input features and the grouped 5-fold splitter
 2. Load and clean	Removes 2 duplicate listings, drops releases from 2016 onwards (their sales were still being counted), clears an impossible DS release date, fills missing publishers and defines the target, Hit = 1 if global sales ≥ 1 million	16,248 rows, 12.7% hits
 3. Train/test split	Takes the first fold of a stratified split grouped by title, so no game appears in both sets	12,998 train / 3,250 test titles, 0 shared
 4. Feature builder	GameFeatureBuilder fills missing years from the platform median and adds Platform_Age and Publisher_Titles_Log, learning only from training data	–
